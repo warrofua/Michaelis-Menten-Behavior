@@ -1,14 +1,19 @@
 """
 In the context of ABA therapy, the adapted equation could be used to 
-model the relationship between the rate of learning (R) and the amount 
+model the relationship between performance (R) and the amount 
 of experience or exposure to stimuli (E):
 
 R = (R_max * [E]) / (K_b + [E])
 
-Here, R_max represents the maximum possible rate of learning or improvement 
-for a specific behavior or skill, and K_b is a constant that indicates the 
-amount of experience required for the learning rate to reach half of its 
-maximum value.
+Here, R is how well the learner does the skill (for example, percent 
+correct), R_max is the highest performance the learner can reach, and K_b is 
+the amount of practice needed to reach half of R_max.
+
+The rate of learning is the slope of the curve, not R itself:
+
+dR/dE = (R_max * K_b) / (K_b + [E])^2
+
+It is highest at the start and shrinks with practice.
 """
 from flask import Flask, render_template, request
 import numpy as np
@@ -31,8 +36,8 @@ def index():
 
         plt.plot(e_values, r_values)
         plt.xlabel('Experience (E)')
-        plt.ylabel('Rate of Learning (R)')
-        plt.title('Learning Rate vs Experience')
+        plt.ylabel('Performance (R)')
+        plt.title('Performance vs Experience')
 
         img = io.BytesIO()
         plt.savefig(img, format='png')
